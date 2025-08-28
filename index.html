@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Condutas — Paciente Adulto</title>
+<style>
+  /* Tema noturno fixo */
+  :root { --bg:#111; --fg:#111; --panel:#eee; --panel2:#bbb; --accent:#007bff; --muted:#666; }
+  html,body{height:100%}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--fg);}
+  header{background:#ccc;color:#111;padding:16px;text-align:center;font-size:22px;font-weight:700}
+  nav{display:flex;gap:8px;justify-content:center;background:#bbb;padding:10px;flex-wrap:wrap}
+  nav button{background:#eee;color:#111;border:none;padding:10px 18px;border-radius:14px;cursor:pointer;font-size:16px}
+  nav button:hover{background:#ddd}
+  .wrap{padding:20px;max-width:900px;margin:0 auto}
+  .section{display:none}
+  .section.active{display:block}
+  select, input, button{font:inherit}
+  select{width:100%;padding:12px;border-radius:10px;border:1px solid #e5e7eb;margin:8px 0;background:#fff}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .kv{margin:6px 0}
+  .kv strong{display:inline-block;min-width:190px}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 12px;cursor:pointer}
+  .btn.secondary{background:#e2e6ea;color:#111}
+  .muted{color:#555;font-size:13px}
+  .grid{display:grid;gap:12px}
+  .calc{margin-top:12px;padding:12px;border:1px dashed #ddd;border-radius:12px;background:#fafafa}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .row input,.row select{padding:8px 10px;border:1px solid #e5e7eb;border-radius:8px}
+  footer{position:fixed;bottom:0;left:0;width:100%;text-align:center;font-size:11px;opacity:.95;color:#fff;padding:4px 6px;background:transparent;pointer-events:none}
+  @media print{ nav, footer {display:none} body{background:#fff;color:#000} }
+</style>
+</head>
+<body>
+
+<header>Condutas — Paciente Adulto</header>
+
+<nav>
+  <button onclick="showSection('adulto')">Paciente Adulto</button>
+  <button onclick="showSection('atb')">Antibióticos EV</button>
+  <button onclick="showSection('sobre')">Sobre</button>
+</nav>
+
+<main class="wrap">
+  <!-- Paciente Adulto (igual ao anterior) -->
+  <section id="adulto" class="section active">
+    <div class="card">
+      <label for="sintoma"><strong>Selecione o sintoma/situação</strong></label>
+      <select id="sintoma">
+        <option value="">— Escolha —</option>
+        <option value="dipirona">Febre / Dor — Dipirona</option>
+        <option value="paracetamol">Febre / Dor — Paracetamol</option>
+        <option value="ondansetrona">Náusea / Vômito — Ondansetrona</option>
+        <option value="metoclopramida">Náusea / Vômito / Cefaleia — Metoclopramida</option>
+        <option value="tramadol">Dor intensa — Tramadol</option>
+        <option value="morfina">Dor intensa — Morfina</option>
+        <option value="dexametasona">Crise alérgica / Edema cerebral / Cefaleia — Dexametasona</option>
+        <option value="hidrocortisona">Anafilaxia / Reação alérgica grave — Hidrocortisona</option>
+        <option value="dexclorfeniramina">Alergia — Dexclorfeniramina</option>
+        <option value="hidralazina">Crise hipertensiva — Hidralazina</option>
+        <option value="furosemida">Crise hipertensiva / EAP — Furosemida</option>
+        <option value="adenosina">Taquiarritmia supraventricular — Adenosina</option>
+        <option value="atropina">Bradicardia sintomática — Atropina</option>
+        <option value="adrenalina">PCR — Adrenalina</option>
+        <option value="noradrenalina">Choque séptico — Noradrenalina (BIC)</option>
+        <option value="diazepam">Convulsão — Diazepam</option>
+        <option value="fenitoina">Status epiléptico — Fenitoína</option>
+        <option value="ceftriaxona">Infecção grave comunitária — Ceftriaxona</option>
+        <option value="piptazo">Sepse/pneumonia grave — Piperacilina-Tazobactam</option>
+        <option value="meropenem">Infecção grave hospitalar — Meropenem</option>
+        <option value="salbutamol">Asma grave refratária — Salbutamol EV</option>
+        <option value="manitol">Edema cerebral / TCE grave — Manitol 20%</option>
+        <option value="glicose">Hipoglicemia grave — Glicose 50%</option>
+      </select>
+    </div>
+
+    <div id="detalhes" class="card" style="margin-top:12px; display:none"></div>
+  </section>
+
+  <!-- Antibióticos EV -->
+  <section id="atb" class="section">
+    <div class="card">
+      <label for="atbSel"><strong>Selecione a infecção (primeira linha + alternativas)</strong></label>
+      <select id="atbSel">
+        <option value="">— Escolha —</option>
+        <option value="pneumoComunitaria">Pulmão — Pneumonia comunitária leve/moderada</option>
+        <option value="pneumoGrave">Pulmão — Pneumonia grave (internação)</option>
+        <option value="otiteSinusite">Otite média aguda / Sinusite bacteriana</option>
+        <option value="amigdalite">Amigdalite bacteriana (S. pyogenes)</option>
+        <option value="cistite">Infecção urinária baixa (cistite)</option>
+        <option value="pielonefrite">Pielonefrite (alta)</option>
+        <option value="celulite">Pele / Celulite não purulenta</option>
+        <option value="abscesso">Pele / Abscesso cutâneo purulento</option>
+        <option value="abdome">Infecção abdominal comunitária</option>
+        <option value="dipLeve">Trato genital feminino (DIP leve)</option>
+        <option value="dipGrave">Trato genital feminino (DIP grave / internação)</option>
+        <option value="meningite">Meningite bacteriana (adulto)</option>
+        <option value="endocardite">Endocardite (empírico)</option>
+        <option value="sepseIndef">Sepse sem foco definido</option>
+      </select>
+    </div>
+
+    <div id="atbDetalhes" class="card" style="margin-top:12px; display:none"></div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="section">
+    <div class="card">
+      <h3>Sobre</h3>
+      <p>Guia rápido para adulto, com página de sintomas e página de antibióticos EV. Alguns itens incluem calculadora (peso/dose por kg) quando aplicável.</p>
+      <p class="muted">Material de apoio. Siga sempre protocolos institucionais e julgamento clínico.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Criador: Guilherme Lisboa de Lima</footer>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* === PACIENTE ADULTO (mesmo DATA anterior) === */
+const DATA = {
+  dipirona:{sit:'Febre / Dor',med:'Dipirona',ap:'Ampola 1 ou 2 mL (500 mg/mL)',dose:'1 g (2 mL) até 4x/dia (máx. 4 g/dia)',dil:'Diluir em 10 mL SF 0,9%, aplicar em 2–3 min',obs:'Analgésico/antitérmico'},
+  paracetamol:{sit:'Febre / Dor',med:'Paracetamol',ap:'Frasco 100 mL (10 mg/mL)',dose:'1 g a cada 6–8 h (máx. 4 g/dia)',dil:'Pronto para uso; infundir em 15 min',obs:'Analgésico/antitérmico'},
+  ondansetrona:{sit:'Náusea / Vômito',med:'Ondansetrona',ap:'Ampola 2 mL (2 mg/mL)',dose:'4 mg a cada 8 h',dil:'Diluir em 10 mL SF 0,9%, infundir 2–5 min',obs:'Antiemético 5-HT3'},
+  metoclopramida:{sit:'Náusea / Vômito / Cefaleia',med:'Metoclopramida',ap:'Ampola 2 mL (5 mg/mL)',dose:'10 mg a cada 8 h',dil:'Diluir em 10 mL SF 0,9%, infundir 1–2 min',obs:'Antiemético / procinético'},
+  tramadol:{sit:'Dor intensa',med:'Tramadol',ap:'Ampola 2 mL (50 mg/mL)',dose:'100 mg a cada 8 h',dil:'Diluir em 100 mL SF 0,9%, infundir 20–30 min',obs:'Analgésico opioide fraco'},
+  morfina:{sit:'Dor intensa',med:'Morfina',ap:'Ampola 1 mL (10 mg/mL)',dose:'2–4 mg EV lenta',dil:'Diluir em 10 mL SF 0,9%, infundir 4–5 min',obs:'Opioide forte; monitorar FR'},
+  dexametasona:{sit:'Crise alérgica / Edema cerebral / Cefaleia',med:'Dexametasona',ap:'Ampola 2 mL (4 mg/mL)',dose:'4–10 mg EV',dil:'Direto ou diluir em 10 mL SF 0,9%',obs:'Corticoide'},
+  hidrocortisona:{sit:'Anafilaxia / Reação alérgica grave',med:'Hidrocortisona',ap:'Frasco pó 100 mg',dose:'100–200 mg EV',dil:'Reconstituir com 2 mL SF 0,9% → aplicar em 2–5 min',obs:'Corticoide'},
+  dexclorfeniramina:{sit:'Alergia',med:'Dexclorfeniramina',ap:'Ampola 1 mL (5 mg/mL)',dose:'5 mg EV lenta',dil:'Diluir em 10 mL SF 0,9%, aplicar em 2 min',obs:'Anti-histamínico H1'},
+  hidralazina:{sit:'Crise hipertensiva',med:'Hidralazina',ap:'Ampola 1 mL (20 mg/mL)',dose:'5–10 mg EV lenta',dil:'Diluir em 10 mL SF 0,9%, aplicar em 2 min',obs:'Vasodilatador arterial'},
+  furosemida:{sit:'Crise hipertensiva / EAP',med:'Furosemida',ap:'Ampola 2 mL (10 mg/mL)',dose:'20–40 mg',dil:'Pode aplicar direto, lento (1–2 min)',obs:'Diurético de alça'},
+  adenosina:{sit:'Taquiarritmia supraventricular',med:'Adenosina',ap:'Ampola 2 mL (3 mg/mL)',dose:'6 mg bolus → se não resolver, 12 mg',dil:'Bolus rápido + flush 20 mL SF 0,9%',obs:'Bloqueia nó AV; monitorar ECG'},
+  atropina:{sit:'Bradicardia sintomática',med:'Atropina',ap:'Ampola 1 mL (0,25 mg/mL ou 1 mg/mL)',dose:'0,5 mg a cada 3–5 min (máx. 3 mg)',dil:'Aplicar direto',obs:'Anticolinérgico'},
+  adrenalina:{sit:'PCR',med:'Adrenalina',ap:'Ampola 1 mL (1 mg/mL – 1:1000) → diluir p/ 1:10.000',dose:'1 mg a cada 3–5 min',dil:'Diluir 1 mL em 9 mL SF 0,9% → bolus + flush',obs:'Catecolamina'},
+  noradrenalina:{sit:'Choque séptico',med:'Noradrenalina',ap:'Ampola 4 mL (2 mg/mL)',dose:'0,05–0,5 mcg/kg/min (BIC)',dil:'Diluir 4 mg em 50 mL SG 5% (80 mcg/mL)',obs:'Vasopressor; titular pela PAM'},
+  diazepam:{sit:'Convulsão',med:'Diazepam',ap:'Ampola 2 mL (5 mg/mL)',dose:'10 mg EV lenta',dil:'Diluir em 10 mL SF 0,9%, 2 min',obs:'Benzodiazepínico'},
+  fenitoina:{sit:'Status epiléptico',med:'Fenitoína',ap:'Frasco 5 mL (50 mg/mL)',dose:'15–18 mg/kg (máx. 1,5 g)',dil:'Diluir em 100 mL SF 0,9%, infundir ≤50 mg/min',obs:'Anticonvulsivante'},
+  ceftriaxona:{sit:'Infecção grave comunitária',med:'Ceftriaxona',ap:'Frasco pó 1 g',dose:'1–2 g 1x/dia (máx. 4 g)',dil:'Reconstituir 10 mL SF 0,9% → diluir 100 mL (30 min)',obs:'ATB 3ª geração'},
+  piptazo:{sit:'Sepse grave / pneumonia grave',med:'Piperacilina-Tazobactam',ap:'Frasco pó 4,5 g',dose:'4,5 g a cada 6 h',dil:'Reconstituir 20 mL SF 0,9% → diluir 100 mL (30 min)',obs:'ATB amplo espectro'},
+  meropenem:{sit:'Infecção grave hospitalar',med:'Meropenem',ap:'Frasco pó 1 g',dose:'1 g a cada 8 h',dil:'Reconstituir 20 mL SF 0,9% → diluir 100 mL (30 min)',obs:'Carbapenêmico'},
+  salbutamol:{sit:'Asma grave refratária',med:'Salbutamol EV',ap:'Ampola 5 mL (0,5 mg/mL)',dose:'250 mcg EV lenta',dil:'Diluir 10 mL SF 0,9%, aplicar lento',obs:'Broncodilatador β2'},
+  manitol:{sit:'Edema cerebral / TCE grave',med:'Manitol 20%',ap:'Frasco 250 mL (20%)',dose:'0,25–1 g/kg em 20–30 min',dil:'Solução pronta',obs:'Osmótico'},
+  glicose:{sit:'Hipoglicemia grave',med:'Glicose 50%',ap:'Ampola 10 mL (500 mg/mL)',dose:'40–60 mL EV bolus',dil:'Direto, lento',obs:'Repetir se necessário'}
+};
+
+const sintomasSel = document.getElementById('sintoma');
+const detalhes = document.getElementById('detalhes');
+sintomasSel.addEventListener('change', ()=>{
+  const k = sintomasSel.value;
+  if(!k){ detalhes.style.display='none'; detalhes.innerHTML=''; return; }
+  const d = DATA[k];
+  detalhes.style.display='block';
+  detalhes.innerHTML = `
+    <div class="grid">
+      <div class="kv"><strong>Situação:</strong> ${d.sit}</div>
+      <div class="kv"><strong>Medicamento:</strong> ${d.med}</div>
+      <div class="kv"><strong>Apresentação:</strong> ${d.ap}</div>
+      <div class="kv"><strong>Dose usual EV:</strong> ${d.dose}</div>
+      <div class="kv"><strong>Diluição recomendada:</strong> ${d.dil}</div>
+      <div class="kv"><strong>Observações:</strong> ${d.obs}</div>
+    </div>
+    <div class="tools">
+      <button class="btn" id="copyBtn">📋 Copiar</button>
+      <button class="btn secondary" onclick="window.print()">🖨️ Imprimir</button>
+    </div>
+  `;
+
+  // Calculadoras específicas (como no site anterior)
+  if(k === 'noradrenalina'){
+    const c = document.createElement('div');
+    c.className='calc';
+    c.innerHTML=`
+      <div class="row"><strong>Calculadora — Noradrenalina</strong></div>
+      <div class="row">
+        <label>Peso (kg): <input type="number" id="kg_nora" min="1" step="0.1" placeholder="Ex.: 70"></label>
+        <label>Dose (mcg/kg/min): <input type="number" id="dose_nora" min="0.01" max="1" step="0.01" placeholder="Ex.: 0.1"></label>
+        <button class="btn" id="go_nora">Calcular mL/h</button>
+      </div>
+      <div id="out_nora" class="muted" style="margin-top:8px"></div>
+      <div class="muted">Diluição padrão: 4 mg em 50 mL (80 mcg/mL). Fórmula: mL/h = dose × peso × 0,75.</div>`;
+    detalhes.appendChild(c);
+    document.getElementById('go_nora').addEventListener('click', ()=>{
+      const kg=parseFloat(document.getElementById('kg_nora').value);
+      const dose=parseFloat(document.getElementById('dose_nora').value);
+      const out=document.getElementById('out_nora');
+      if(!(kg>0)&&!(dose>0)){ out.textContent='Informe peso e dose válidos.'; return; }
+      const mLh=dose*kg*0.75;
+      out.innerHTML=`<b>Vazão sugerida:</b> ${mLh.toFixed(2)} mL/h`;
+    });
+  }
+  if(sintomasSel.value==='fenitoina'){
+    const c=document.createElement('div');
+    c.className='calc';
+    c.innerHTML=`
+      <div class="row"><strong>Calculadora — Fenitoína</strong></div>
+      <div class="row">
+        <label>Peso (kg): <input type="number" id="kg_feni" min="1" step="0.1" placeholder="Ex.: 70"></label>
+        <label>Dose (mg/kg): <input type="number" id="dosekg_feni" min="15" max="18" step="0.5" placeholder="15–18"></label>
+        <button class="btn" id="go_feni">Calcular</button>
+      </div>
+      <div id="out_feni" class="muted" style="margin-top:8px"></div>
+      <div class="muted">Limite de infusão: ≤ 50 mg/min. Volume sugerido: 100 mL SF 0,9%.</div>`;
+    detalhes.appendChild(c);
+    document.getElementById('go_feni').addEventListener('click', ()=>{
+      const kg=parseFloat(document.getElementById('kg_feni').value);
+      const dosekg=parseFloat(document.getElementById('dosekg_feni').value);
+      const out=document.getElementById('out_feni');
+      if(!(kg>0)||!(dosekg>0)){ out.textContent='Informe peso e dose válidos.'; return; }
+      let total=kg*dosekg; if(total>1500) total=1500;
+      const tempoMin = total/50;
+      out.innerHTML=`<b>Dose total:</b> ${total.toFixed(0)} mg • <b>Tempo ≥</b> ${tempoMin.toFixed(1)} min`;
+    });
+  }
+  if(k==='manitol'){
+    const c=document.createElement('div');
+    c.className='calc';
+    c.innerHTML=`
+      <div class="row"><strong>Calculadora — Manitol 20%</strong></div>
+      <div class="row">
+        <label>Peso (kg): <input type="number" id="kg_mani" min="1" step="0.1" placeholder="Ex.: 70"></label>
+        <label>Dose (g/kg): <input type="number" id="dosekg_mani" min="0.25" max="1" step="0.05" placeholder="0,25–1"></label>
+        <button class="btn" id="go_mani">Calcular</button>
+      </div>
+      <div id="out_mani" class="muted" style="margin-top:8px"></div>
+      <div class="muted">20% = 200 mg/mL → <b>1 g = 5 mL</b>. Infundir em 20–30 min.</div>`;
+    detalhes.appendChild(c);
+    document.getElementById('go_mani').addEventListener('click', ()=>{
+      const kg=parseFloat(document.getElementById('kg_mani').value);
+      const dosekg=parseFloat(document.getElementById('dosekg_mani').value);
+      const out=document.getElementById('out_mani');
+      if(!(kg>0)||!(dosekg>0)){ out.textContent='Informe peso e dose válidos.'; return; }
+      const g=kg*dosekg, mL=g*5;
+      out.innerHTML=`<b>Dose:</b> ${g.toFixed(2)} g • <b>Volume:</b> ${mL.toFixed(0)} mL (20%)`;
+    });
+  }
+
+  // Botão copiar
+  const btn = document.getElementById('copyBtn');
+  btn.addEventListener('click',()=>{
+    const txt = detalhes.innerText.replace(/\s{2,}/g,' ').trim();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt);
+      btn.textContent='✅ Copiado!'; setTimeout(()=>btn.textContent='📋 Copiar',1500);
+    }
+  });
+});
+
+/* === ANTIBIÓTICOS EV === */
+const ATB = {
+  pneumoComunitaria: {
+    local:"Pulmão — Pneumonia comunitária leve/moderada",
+    escolha:"Azitromicina VO/EV (500 mg 1x/dia, 5 dias)",
+    alt:"Amoxicilina 1 g 8/8h VO; Se internar: Ceftriaxona 1 g EV + Azitromicina"
+  },
+  pneumoGrave: {
+    local:"Pulmão — Pneumonia grave (internação)",
+    escolha:"Ceftriaxona 1–2 g EV 1x/dia + Azitromicina 500 mg EV/VO 1x/dia",
+    alt:"Se risco de Pseudomonas: Piperacilina-Tazobactam ou Meropenem"
+  },
+  otiteSinusite: {
+    local:"Otite média aguda / Sinusite bacteriana",
+    escolha:"Amoxicilina 500 mg 8/8h VO (7–10 dias)",
+    alt:"Amoxicilina + Clavulanato 875/125 mg 12/12h se grave"
+  },
+  amigdalite: {
+    local:"Amigdalite bacteriana (S. pyogenes)",
+    escolha:"Benzetacil 1.200.000 UI IM dose única",
+    alt:"Amoxicilina 500 mg 8/8h VO por 10 dias"
+  },
+  cistite: {
+    local:"Infecção urinária baixa (cistite)",
+    escolha:"Nitrofurantoína 100 mg 6/6h VO (5–7 dias)",
+    alt:"SMX-TMP 800/160 mg 12/12h VO; Fosfomicina 3 g dose única"
+  },
+  pielonefrite: {
+    local:"Pielonefrite (alta)",
+    escolha:"Ceftriaxona 1 g EV 1x/dia",
+    alt:"Ciprofloxacino 400 mg EV 12/12h (se disponível)"
+  },
+  celulite: {
+    local:"Pele / Celulite não purulenta",
+    escolha:"Oxacilina 2 g EV 4/4h OU Cefazolina 1 g EV 8/8h",
+    alt:"Se VO: Cefalexina 500 mg 6/6h"
+  },
+  abscesso: {
+    local:"Pele / Abscesso cutâneo purulento",
+    escolha:"SMX-TMP VO 12/12h (cobre CA-MRSA)",
+    alt:"Drenagem; se celulite associada, + Cefalexina"
+  },
+  abdome: {
+    local:"Infecção abdominal comunitária",
+    escolha:"Ceftriaxona 2 g EV 1x/dia + Metronidazol 500 mg 8/8h EV",
+    alt:"Piperacilina-Tazobactam se grave"
+  },
+  dipLeve: {
+    local:"Trato genital feminino (DIP leve)",
+    escolha:"Ceftriaxona 500 mg IM dose única + Doxiciclina 100 mg VO 12/12h 14 dias + Metronidazol 500 mg VO 12/12h 14 dias",
+    alt:"Esquema clássico MS/SBP"
+  },
+  dipGrave: {
+    local:"Trato genital feminino (DIP grave / internação)",
+    escolha:"Clindamicina 900 mg EV 8/8h + Gentamicina 5 mg/kg EV 1x/dia",
+    alt:"Alternativa: Ceftriaxona + Metronidazol"
+  },
+  meningite: {
+    local:"Meningite bacteriana (adulto)",
+    escolha:"Ceftriaxona 2 g EV 12/12h + Dexametasona 10 mg EV antes da 1ª dose",
+    alt:"Se suspeita Listeria (>50 anos, imunodep.): + Ampicilina 2 g 4/4h"
+  },
+  endocardite: {
+    local:"Endocardite (empírico)",
+    escolha:"Oxacilina 2 g EV 4/4h + Gentamicina 3 mg/kg/dia EV",
+    alt:"Se risco MRSA: Vancomicina (se disponível)"
+  },
+  sepseIndef: {
+    local:"Sepse sem foco definido",
+    escolha:"Ceftriaxona 2 g EV 1x/dia",
+    alt:"Se foco urinário: + Amicacina 15 mg/kg EV 1x/dia"
+  }
+};
+
+const atbSel = document.getElementById('atbSel');
+const atbDetalhes = document.getElementById('atbDetalhes');
+
+atbSel.addEventListener('change', ()=>{
+  const k = atbSel.value;
+  if(!k){ atbDetalhes.style.display='none'; atbDetalhes.innerHTML=''; return; }
+  const d = ATB[k];
+  atbDetalhes.style.display='block';
+  atbDetalhes.innerHTML = `
+    <div class="grid">
+      <div class="kv"><strong>Local / Infecção:</strong> ${d.local}</div>
+      <div class="kv"><strong>ATB de escolha:</strong> ${d.escolha}</div>
+      <div class="kv"><strong>Alternativas / Observações:</strong> ${d.alt}</div>
+    </div>
+    <div class="tools">
+      <button class="btn" id="copyAtb">📋 Copiar</button>
+      <button class="btn secondary" onclick="window.print()">🖨️ Imprimir</button>
+    </div>
+  `;
+
+  // Calculadoras quando houver dose por kg
+  // Gentamicina 5 mg/kg (DIP grave):
+  if(k==='dipGrave'){
+    const c=document.createElement('div');
+    c.className='calc';
+    c.innerHTML=`
+      <div class="row"><strong>Calculadora — Gentamicina 5 mg/kg (1x/dia)</strong></div>
+      <div class="row">
+        <label>Peso (kg): <input type="number" id="kg_genta5" min="1" step="0.1" placeholder="Ex.: 70"></label>
+        <button class="btn" id="go_genta5">Calcular</button>
+      </div>
+      <div id="out_genta5" class="muted" style="margin-top:8px"></div>`;
+    atbDetalhes.appendChild(c);
+    document.getElementById('go_genta5').addEventListener('click', ()=>{
+      const kg=parseFloat(document.getElementById('kg_genta5').value);
+      const out=document.getElementById('out_genta5');
+      if(!(kg>0)){ out.textContent='Informe um peso válido.'; return; }
+      const mg = 5*kg;
+      out.innerHTML = `<b>Dose diária:</b> ${mg.toFixed(0)} mg`;
+    });
+  }
+
+  // Gentamicina 3 mg/kg/dia (Endocardite empírica)
+  if(k==='endocardite'){
+    const c=document.createElement('div');
+    c.className='calc';
+    c.innerHTML=`
+      <div class="row"><strong>Calculadora — Gentamicina 3 mg/kg/dia</strong></div>
+      <div class="row">
+        <label>Peso (kg): <input type="number" id="kg_genta3" min="1" step="0.1" placeholder="Ex.: 70"></label>
+        <button class="btn" id="go_genta3">Calcular</button>
+      </div>
+      <div id="out_genta3" class="muted" style="margin-top:8px"></div>`;
+    atbDetalhes.appendChild(c);
+    document.getElementById('go_genta3').addEventListener('click', ()=>{
+      const kg=parseFloat(document.getElementById('kg_genta3').value);
+      const out=document.getElementById('out_genta3');
+      if(!(kg>0)){ out.textContent='Informe um peso válido.'; return; }
+      const mg = 3*kg;
+      out.innerHTML = `<b>Dose diária:</b> ${mg.toFixed(0)} mg`;
+    });
+  }
+
+  // Amicacina 15 mg/kg (alternativa se foco urinário na Sepse sem foco)
+  if(k==='sepseIndef'){
+    const c=document.createElement('div');
+    c.className='calc';
+    c.innerHTML=`
+      <div class="row"><strong>Calculadora — Amicacina 15 mg/kg (1x/dia)</strong></div>
+      <div class="row">
+        <label>Peso (kg): <input type="number" id="kg_ami" min="1" step="0.1" placeholder="Ex.: 70"></label>
+        <button class="btn" id="go_ami">Calcular</button>
+      </div>
+      <div id="out_ami" class="muted" style="margin-top:8px"></div>
+      <div class="muted">Use esta calculadora se optar por adicionar Amicacina (alternativa citada no esquema).</div>`;
+    atbDetalhes.appendChild(c);
+    document.getElementById('go_ami').addEventListener('click', ()=>{
+      const kg=parseFloat(document.getElementById('kg_ami').value);
+      const out=document.getElementById('out_ami');
+      if(!(kg>0)){ out.textContent='Informe um peso válido.'; return; }
+      const mg = 15*kg;
+      out.innerHTML = `<b>Dose diária:</b> ${mg.toFixed(0)} mg`;
+    });
+  }
+
+  // Copiar
+  const copy=document.getElementById('copyAtb');
+  copy.addEventListener('click', ()=>{
+    const txt = atbDetalhes.innerText.replace(/\s{2,}/g,' ').trim();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt);
+      copy.textContent='✅ Copiado!'; setTimeout(()=>copy.textContent='📋 Copiar',1500);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
